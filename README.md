@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ SYS.TASK_MGR - Neural Link Task Manager
 
-## Getting Started
+A high-performance, industrial-grade personal task management system with a Cyberpunk aesthetic. Built for system operators who need to synchronize their objectives across the matrix.
 
-First, run the development server:
+![Cyberpunk Dashboard Mockup](https://raw.githubusercontent.com/PriyangaRadhakrishnan/todo-website/main/public/preview.png) *(Note: Add your own screenshot link here later)*
 
+## 🚀 Key Features
+
+- **Personal Neural Cache (Auth):** Secure, multi-user support with JWT-based session management. Each user has their own private data stream.
+- **Objective Fracturing (AI):** Leverages OpenAI to automatically break down complex task directives into manageable, actionable fragments.
+- **Thematic UI:** Premium "Industrial-Neon" aesthetic featuring glassmorphism, CRT scanline effects, and dynamic CSS animations.
+- **Auto-Archive Logic:** Intelligent system cleanup that archives resolved objectives after 72 hours of inactivity.
+- **Responsive Terminal:** Fully optimized for mobile and desktop "deck" viewing.
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS / Custom CSS3 Animations
+- **Database:** SQLite with Prisma ORM
+- **AI Brain:** OpenAI API (GPT-3.5/4)
+- **Auth:** Custom JWT + Next.js Middleware
+
+## 📡 Installation & Deployment
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/PriyangaRadhakrishnan/todo-website.git
+cd todo-website
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Configure Neural Link (Environment Variables)
+Create a `.env` file in the root directory:
+```env
+DATABASE_URL="file:./dev.db"
+OPENAI_API_KEY="your_openai_api_key_here"
+JWT_SECRET="your_custom_secret_key"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Initialize Database
+```bash
+npx prisma migrate dev --name init
+```
 
-## Learn More
+### 5. Boot the System
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to access the system.
 
-To learn more about Next.js, take a look at the following resources:
+## 📜 System Terminology
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Resolve:** Mark an objective as completed.
+- **Fracture:** Utilize AI to break down a task.
+- **Purge:** Permanently delete a task from the system memory.
+- **Terminate Session:** Securely log out of the current neural link.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+**Developed by [Your Name]** 
+*This is my first full-stack project, exploring the intersection of immersive UI design and AI integration.*

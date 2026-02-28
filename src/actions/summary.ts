@@ -4,13 +4,20 @@ import OpenAI from 'openai';
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 
+const OPENAI_KEY = process.env.OPENAI_API_KEY;
+const isDummyKey = !OPENAI_KEY || OPENAI_KEY === "your-api-key-here" || OPENAI_KEY === "dummy-key-for-build";
+
 const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY || "dummy-key-for-build",
+    apiKey: isDummyKey ? "dummy-key" : OPENAI_KEY,
 });
 
 export async function generateWeeklySummary() {
     const session = await getSession();
     if (!session) return { error: "Unauthorized access." };
+
+    if (isDummyKey) {
+        return { summary: "System analysis restricted. Neural link offline: Missing OpenAI API access credentials in .env file." };
+    }
 
     try {
         // Get stats from the last 7 days

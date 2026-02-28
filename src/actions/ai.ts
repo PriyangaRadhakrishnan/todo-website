@@ -5,13 +5,20 @@ import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { revalidatePath } from "next/cache";
 
+const OPENAI_KEY = process.env.OPENAI_API_KEY;
+const isDummyKey = !OPENAI_KEY || OPENAI_KEY === "your-api-key-here" || OPENAI_KEY === "dummy-key-for-build";
+
 const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY || "dummy-key-for-build",
+    apiKey: isDummyKey ? "dummy-key" : OPENAI_KEY,
 });
 
 export async function processHomeworkBreakdown(taskId: string) {
     const session = await getSession();
     if (!session) return { error: "Unauthorized access." };
+
+    if (isDummyKey) {
+        return { error: "Neural link offline: Missing OpenAI API access credentials. Update your .env file." };
+    }
 
     try {
         const task = await prisma.task.findUnique({
