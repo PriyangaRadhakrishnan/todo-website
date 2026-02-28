@@ -1,4 +1,4 @@
-# ⚡ SYS.TASK_MGR - Neural Link Task Manager
+# ⚡ SYS.NODE - Neural Link Task Manager
 
 A high-performance, industrial-grade personal task management system with a Cyberpunk aesthetic. Built for system operators who need to synchronize their objectives across the matrix.
 

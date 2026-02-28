@@ -19,7 +19,7 @@ export default function Home() {
           animate={{ scale: 1 }}
           transition={{ duration: 0.5, repeat: Infinity, repeatType: "reverse", repeatDelay: 3 }}
         >
-          SYS.TASK_MGR
+          SYS.NODE
         </motion.h1>
         <p className="text-zinc-400 text-lg md:text-xl mb-8 font-mono">
           Industrial-grade neural link established. Ready to synchronize your objectives.
